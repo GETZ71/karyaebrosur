@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GETz Desain | Premium E-Brosur Catalog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f4f4f2;
+            --ink: #121212;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .fine-border {
+            border: 1px solid var(--ink);
+        }
+
+        .thin-line {
+            height: 1px;
+            background: var(--ink);
+            opacity: 0.2;
+        }
+
+        .gallery-card {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-card:hover {
+                transform: translateY(-8px);
+            }
+        }
+
+        .frame-inner {
+            position: relative;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 10px 30px -15px rgba(0,0,0,0.1);
+        }
+
+        .paper-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            mix-blend-multiply: multiply;
+            opacity: 0.15;
+            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+            z-index: 50;
+        }
+
+        /* Modal Styles */
+        #orderModal {
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background-color: var(--paper);
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--paper); }
+        ::-webkit-scrollbar-thumb { background: var(--ink); }
+        
+        input, select, textarea {
+            background: transparent !important;
+            border-bottom: 1px solid black !important;
+            border-radius: 0 !important;
+            border-top: none !important;
+            border-left: none !important;
+            border-right: none !important;
+        }
+        
+        input:focus { outline: none !important; border-bottom: 2px solid black !important; }
+
+        .step-number {
+            font-size: 4rem;
+            opacity: 0.05;
+            position: absolute;
+            top: -10px;
+            left: 0;
+            line-height: 1;
+        }
+
+        /* Float WA Button */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            background: #25d366;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        .wa-float:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 25px rgba(37, 211, 102, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="paper-overlay"></div>
+
+    <!-- Floating WA -->
+    <a href="#" onclick="openModal('Umum')" class="wa-float uppercase tracking-widest">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Chat Giri
+    </a>
+
+    <div class="max-w-7xl mx-auto px-5 py-8 md:px-10 md:py-20">
+        
+        <!-- Navigation -->
+        <nav class="flex justify-between items-center mb-12 md:mb-24 border-b border-black pb-4 relative z-10">
+            <div class="flex items-center gap-3">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+                <div class="text-xl md:text-2xl font-bold tracking-widest serif leading-none uppercase">GETz Desain</div>
+            </div>
+
+            <div class="hidden md:flex gap-10 text-[10px] tracking-[0.2em] font-bold items-center uppercase">
+                <a href="#katalog" class="hover:opacity-50 transition-opacity">Katalog</a>
+                <a href="#proses" class="hover:opacity-50 transition-opacity">Alur Kerja</a>
+                <a href="#paket" class="hover:opacity-50 transition-opacity">Paket</a>
+                <button onclick="openModal('Umum')" class="hover:opacity-50 transition-opacity text-white bg-black px-4 py-2 uppercase tracking-widest">Order WA</button>
+            </div>
+
+            <div class="md:hidden">
+                <button onclick="openModal('Umum')" class="text-[10px] font-bold tracking-widest uppercase border border-black px-3 py-1">Order</button>
+            </div>
+        </nav>
+
+        <main class="relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <!-- Hero Section (Kiri) -->
+                <div class="lg:col-span-4 lg:sticky lg:top-12 space-y-8 md:space-y-12">
+                    <div class="text-center lg:text-left">
+                        <h1 class="serif text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.1] mb-6">
+                            Visual yang<br><i class="font-normal text-gray-500 italic">Bercerita.</i>
+                        </h1>
+                        <p class="text-sm md:text-base leading-relaxed text-gray-600 mb-8 max-w-sm mx-auto lg:mx-0 font-light">
+                            Desain brosur digital premium yang dirancang khusus untuk meningkatkan nilai jual bisnis kuliner, beauty, dan gaya hidup Anda.
+                        </p>
+                        <div class="flex flex-col sm:flex-row lg:flex-col gap-4 items-center lg:items-start">
+                            <button onclick="openModal('Konsultasi')" class="group inline-flex items-center justify-center lg:justify-start gap-2 text-[10px] md:text-xs tracking-[0.3em] font-bold border-b-2 border-black pb-1 hover:pr-6 transition-all uppercase">
+                                Konsultasi Gratis
+                                <svg class="w-3 h-3 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </button>
+                            <div class="flex items-center gap-2 opacity-50">
+                                <div class="flex -space-x-2">
+                                    <div class="w-6 h-6 rounded-full border border-white bg-gray-300"></div>
+                                    <div class="w-6 h-6 rounded-full border border-white bg-gray-400"></div>
+                                    <div class="w-6 h-6 rounded-full border border-white bg-gray-500"></div>
+                                </div>
+                                <span class="text-[9px] font-bold uppercase tracking-tighter tracking-widest">50+ Klien Puas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profil Founder -->
+                    <section id="founder" class="pt-10 border-t border-black border-opacity-10">
+                        <div class="flex flex-col gap-6">
+                            <div class="w-32 h-40 bg-white fine-border p-1 mx-auto lg:mx-0 overflow-hidden">
+                                <img src="GIRI TEGUH W.jpg" alt="Giri TW - Founder GETz Desain" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/150x200?text=Giri+TW'">
+                            </div>
+                            <div class="text-center lg:text-left">
+                                <h4 class="serif text-2xl italic font-bold">Giri TW</h4>
+                                <p class="text-[9px] tracking-[0.2em] font-bold uppercase opacity-50 mb-4">Founder GETz Desain</p>
+                                <p class="text-xs leading-relaxed text-gray-600 font-light mb-4 italic">
+                                    "Bagi saya, desain bukan sekadar estetika, tapi soal bagaimana menyampaikan ketulusan sebuah produk kepada pelanggannya."
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Gallery & Content (Kanan) -->
+                <div class="lg:col-span-8">
+                    
+                    <!-- Portofolio -->
+                    <section id="katalog" class="mb-32">
+                        <h2 class="text-[10px] tracking-[0.3em] font-bold uppercase mb-12 opacity-50 flex items-center gap-4">
+                            Selected Works <span class="flex-grow h-[1px] bg-black opacity-20"></span>
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12 md:gap-y-16">
+                            
+                            <!-- Nitta Skincare -->
+                            <a href="https://s.id/nittaskincare" target="_blank" class="gallery-card group block">
+                                <div class="fine-border frame-inner mb-4">
+                                    <div class="aspect-[3/4] bg-[#eee] overflow-hidden relative">
+                                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/20 text-white font-bold tracking-widest text-[10px] uppercase">Lihat Preview</div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="serif text-lg md:text-xl font-bold">Nitta Skincare</h3>
+                                    <span class="text-[8px] uppercase tracking-widest opacity-50 font-bold">Beauty</span>
+                                </div>
+                                <div class="thin-line mt-2"></div>
+                            </a>
+
+                            <!-- Pempek -->
+                            <a href="https://s.id/pekmpeksmkn1cmh" target="_blank" class="gallery-card group block">
+                                <div class="fine-border frame-inner mb-4">
+                                    <div class="aspect-[3/4] bg-[#eee] overflow-hidden relative">
+                                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/20 text-white font-bold tracking-widest text-[10px] uppercase">Lihat Preview</div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="serif text-lg md:text-xl font-bold">Pempek SMKN 1 CMH</h3>
+                                    <span class="text-[8px] uppercase tracking-widest opacity-50 font-bold">Kuliner</span>
+                                </div>
+                                <div class="thin-line mt-2"></div>
+                            </a>
+
+                            <!-- Hasanah -->
+                            <a href="https://s.id/hasanah-catering" target="_blank" class="gallery-card group block">
+                                <div class="fine-border frame-inner mb-4">
+                                    <div class="aspect-[3/4] bg-[#eee] overflow-hidden relative">
+                                        <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/20 text-white font-bold tracking-widest text-[10px] uppercase">Lihat Preview</div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="serif text-lg md:text-xl font-bold">Hasanah Catering</h3>
+                                    <span class="text-[8px] uppercase tracking-widest opacity-50 font-bold">Catering</span>
+                                </div>
+                                <div class="thin-line mt-2"></div>
+                            </a>
+
+                            <!-- Justira Salon -->
+                            <a href="https://s.id/justira1" target="_blank" class="gallery-card group block">
+                                <div class="fine-border frame-inner mb-4">
+                                    <div class="aspect-[3/4] bg-[#eee] overflow-hidden relative">
+                                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/20 text-white font-bold tracking-widest text-[10px] uppercase">Lihat Preview</div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="serif text-lg md:text-xl font-bold">Justira Salon</h3>
+                                    <span class="text-[8px] uppercase tracking-widest opacity-50 font-bold">Beauty Service</span>
+                                </div>
+                                <div class="thin-line mt-2"></div>
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Alur Kerja -->
+                    <section id="proses" class="mb-32">
+                        <h2 class="text-[10px] tracking-[0.3em] font-bold uppercase mb-12 opacity-50 flex items-center gap-4">
+                            Alur Kerja <span class="flex-grow h-[1px] bg-black opacity-20"></span>
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="relative p-6 fine-border bg-white/30">
+                                <span class="step-number serif italic">01</span>
+                                <h4 class="text-xs font-bold uppercase tracking-widest mb-3">Briefing</h4>
+                                <p class="text-[11px] leading-relaxed opacity-70">Diskusi via WhatsApp mengenai konsep, referensi warna, dan data produk Anda.</p>
+                            </div>
+                            <div class="relative p-6 fine-border bg-white/30">
+                                <span class="step-number serif italic">02</span>
+                                <h4 class="text-xs font-bold uppercase tracking-widest mb-3">Eksekusi</h4>
+                                <p class="text-[11px] leading-relaxed opacity-70">Proses desain dilakukan secara detail. Waktu pengerjaan rata-rata 2-3 hari kerja.</p>
+                            </div>
+                            <div class="relative p-6 fine-border bg-white/30">
+                                <span class="step-number serif italic">03</span>
+                                <h4 class="text-xs font-bold uppercase tracking-widest mb-3">Finalisasi</h4>
+                                <p class="text-[11px] leading-relaxed opacity-70">Review hasil, revisi jika perlu, dan pengiriman file resolusi tinggi (PDF/JPG).</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Testimoni Mini -->
+                    <section id="testimoni" class="mb-32">
+                        <div class="bg-black text-white p-8 md:p-12">
+                            <h2 class="serif text-2xl italic mb-8">Apa Kata Mereka?</h2>
+                            <div class="space-y-8">
+                                <div class="border-l border-white/30 pl-6">
+                                    <p class="text-sm italic font-light mb-4">"Hasil desainnya benar-benar di luar ekspektasi. Jauh lebih elegan dan terlihat mahal. Penjualan naik drastis sejak pakai katalog baru!"</p>
+                                    <p class="text-[9px] font-bold uppercase tracking-widest opacity-60">— Owner Nitta Skincare</p>
+                                </div>
+                                <div class="border-l border-white/30 pl-6">
+                                    <p class="text-sm italic font-light mb-4">"Fast response dan GETz Desain enak banget diajak diskusi konsep. Benar-benar paham kebutuhan branding bisnis kecil."</p>
+                                    <p class="text-[9px] font-bold uppercase tracking-widest opacity-60">— Pekmpek SMKN 1 CMH</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Paket Jasa -->
+                    <section id="paket" class="mb-32">
+                        <h2 class="text-[10px] tracking-[0.3em] font-bold uppercase mb-12 opacity-50 flex items-center gap-4">
+                            Investasi Desain <span class="flex-grow h-[1px] bg-black opacity-20"></span>
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Paket 1 -->
+                            <div class="fine-border p-6 flex flex-col justify-between bg-white/50 group">
+                                <div>
+                                    <h4 class="text-[9px] font-bold tracking-widest uppercase opacity-60 mb-2">Basic</h4>
+                                    <h3 class="serif text-xl mb-4">Simpel Praktis</h3>
+                                    <div class="thin-line mb-4"></div>
+                                    <ul class="text-[10px] space-y-2 uppercase tracking-wider font-light">
+                                        <li>• 1 Halaman E-Brosur</li>
+                                        <li>• Resolusi Tinggi</li>
+                                        <li>• 1x Revisi</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-6">
+                                    <p class="text-xs font-bold mb-3">Rp 250rb</p>
+                                    <button onclick="openModal('Paket 1 - Simpel Praktis')" class="w-full py-2 border border-black text-[9px] font-bold uppercase group-hover:bg-black group-hover:text-white transition-all">Pilih Paket</button>
+                                </div>
+                            </div>
+                            <!-- Paket 2 -->
+                            <div class="fine-border p-6 flex flex-col justify-between bg-white shadow-xl relative z-10 group md:scale-105 border-2 border-black">
+                                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-black text-white text-[7px] px-3 py-1 uppercase tracking-widest">Recommended</div>
+                                <div>
+                                    <h4 class="text-[9px] font-bold tracking-widest uppercase opacity-60 mb-2">Standard</h4>
+                                    <h3 class="serif text-xl mb-4">Elegant Social</h3>
+                                    <div class="thin-line mb-4"></div>
+                                    <ul class="text-[10px] space-y-2 uppercase tracking-wider font-light">
+                                        <li>• 1 Halaman Premium</li>
+                                        <li>• 3 Konten Feed Sosmed</li>
+                                        <li>• Copywriting Promo</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-6">
+                                    <p class="text-xs font-bold mb-3">Rp 450rb</p>
+                                    <button onclick="openModal('Paket 2 - Elegant Social')" class="w-full py-2 bg-black text-white text-[9px] font-bold uppercase hover:opacity-80 transition-all">Pilih Paket</button>
+                                </div>
+                            </div>
+                            <!-- Paket 3 -->
+                            <div class="fine-border p-6 flex flex-col justify-between bg-white/50 group">
+                                <div>
+                                    <h4 class="text-[9px] font-bold tracking-widest uppercase opacity-60 mb-2">Premium</h4>
+                                    <h3 class="serif text-xl mb-4">Mewah Animasi</h3>
+                                    <div class="thin-line mb-4"></div>
+                                    <ul class="text-[10px] space-y-2 uppercase tracking-wider font-light">
+                                        <li>• E-Brosur Multi-Page</li>
+                                        <li>• 5 Konten Feed/Story</li>
+                                        <li>• Video Animasi Pendek</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-6">
+                                    <p class="text-xs font-bold mb-3">Rp 750rb</p>
+                                    <button onclick="openModal('Paket 3 - Mewah Animasi')" class="w-full py-2 border border-black text-[9px] font-bold uppercase group-hover:bg-black group-hover:text-white transition-all">Pilih Paket</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="mt-20 border-t border-black pt-10 flex flex-col md:flex-row justify-between items-center text-[10px] tracking-[0.3em] uppercase opacity-40">
+            <div>© 2026 GETZ DESAIN STUDIO — CRAFTED BY GIRI TW</div>
+            <div class="mt-4 md:mt-0 flex gap-6 italic">
+                <span>Giriasih, Batujajar</span>
+                <span>West Java, ID</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ORDER MODAL -->
+    <div id="orderModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40" onclick="closeModal()"></div>
+        <div class="modal-content relative w-full max-w-md p-8 md:p-12 fine-border shadow-2xl overflow-y-auto max-h-[90vh]">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-xl font-light">&times;</button>
+            
+            <h2 class="serif text-3xl italic mb-2">Form Pemesanan</h2>
+            <p class="text-[10px] uppercase tracking-widest opacity-60 mb-8">Halo, saya Giri. Silakan lengkapi data Anda.</p>
+            
+            <form id="waForm" onsubmit="sendToWa(event)" class="space-y-6">
+                <div class="flex flex-col">
+                    <label class="text-[9px] uppercase font-bold tracking-widest mb-1">Nama Lengkap / Bisnis</label>
+                    <input type="text" id="cust_name" required placeholder="Nama Anda" class="p-2 text-sm">
+                </div>
+                
+                <div class="flex flex-col">
+                    <label class="text-[9px] uppercase font-bold tracking-widest mb-1">Kota Asal</label>
+                    <input type="text" id="cust_address" required placeholder="Contoh: Bandung" class="p-2 text-sm">
+                </div>
+                
+                <div class="flex flex-col">
+                    <label class="text-[9px] uppercase font-bold tracking-widest mb-1">Pilihan Paket</label>
+                    <select id="cust_package" class="p-2 text-sm cursor-pointer">
+                        <option value="Paket 1 - Simpel Praktis">Paket 1 - Simpel Praktis (250rb)</option>
+                        <option value="Paket 2 - Elegant Social">Paket 2 - Elegant Social (450rb)</option>
+                        <option value="Paket 3 - Mewah Animasi">Paket 3 - Mewah Animasi (750rb)</option>
+                        <option value="Konsultasi">Konsultasi / Custom Proyek</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-[9px] uppercase font-bold tracking-widest mb-1">Catatan Tambahan (Opsional)</label>
+                    <textarea id="cust_notes" rows="2" placeholder="Jelaskan sedikit tentang bisnis Anda..." class="p-2 text-sm bg-transparent border-b border-black outline-none resize-none"></textarea>
+                </div>
+                
+                <button type="submit" class="w-full bg-black text-white py-4 text-[10px] font-bold uppercase tracking-[0.2em] hover:opacity-80 transition-all flex justify-center items-center gap-2">
+                    Kirim Pesanan ke WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('orderModal');
+        const packageSelect = document.getElementById('cust_package');
+
+        function openModal(packageName) {
+            modal.style.display = 'flex';
+            if(packageName && packageName !== 'Umum') {
+                if(packageName === 'Konsultasi') {
+                    packageSelect.value = 'Konsultasi';
+                } else {
+                    packageSelect.value = packageName;
+                }
+            }
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        function sendToWa(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('cust_name').value;
+            const address = document.getElementById('cust_address').value;
+            const pkg = document.getElementById('cust_package').value;
+            const notes = document.getElementById('cust_notes').value || "Tidak ada catatan khusus.";
+            
+            const myNumber = "62895332777171";
+            
+            const message = `Halo Bro Giri TW,%0A%0ASaya tertarik memesan jasa di GETz Desain.%0A%0A*Detail Data:*%0A- Nama: ${name}%0A- Lokasi: ${address}%0A- Paket: *${pkg}*%0A- Catatan: ${notes}%0A%0AMohon info jadwal pengerjaannya ya bro. Terima kasih!`;
+            
+            const url = `https://api.whatsapp.com/send?phone=${myNumber}&text=${message}`;
+            
+            window.open(url, '_blank');
+            closeModal();
+        }
+    </script>
+</body>
+</html>
